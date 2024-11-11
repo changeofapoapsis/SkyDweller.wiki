@@ -27,8 +27,10 @@ In the example code, we’ll add actual data acquisition code for the MaxBotix s
 Clone the Repository:
 git clone https://github.com/your-username/dji-psdk-integration.git
 cd dji-psdk-integration
+
 Open read_ultrasonic_example.cpp and update the readUltrasonicSensor() function:
 // Updated function to read data from MaxBotix MB1240 over UART
+
 float readUltrasonicSensor() {
     int serialData;
     float distance;
@@ -43,6 +45,7 @@ float readUltrasonicSensor() {
     // Return -1 if no data is read
     return -1;
 }
+
 Note: Modify the Serial.read() method if using a specific UART library for DJI or the microcontroller.
 Step 2: Compile and Build
 
@@ -53,7 +56,7 @@ cmake ..
 make
 After building, the code should be ready to run and interact with the ultrasonic sensor.
 
-3. Running and Testing the Integration
+**Running and Testing the Integration**
 Step 1: Upload or Execute the Code
 
 Upload to Microcontroller (if using a microcontroller like Arduino).
@@ -67,14 +70,18 @@ Sample output:
 
 Ultrasonic sensor distance: 120.45 cm
 Ultrasonic sensor distance: 119.80 cm
-Troubleshooting:
+
+**Troubleshooting**:
 No data output: Check sensor wiring and ensure the correct UART pins are connected.
 Incorrect readings: Verify conversion factors for your specific sensor and consult the sensor’s datasheet for adjustments.
 4. Sending Data to the Drone
 To send sensor data to the DJI drone, ensure the send_ultrasonic_data_example.cpp file is configured correctly. Test by running the code to observe data flow from the payload to the drone.
 
-5. Additional Resources
+**Additional Resources**
+
 MaxBotix MB1240 Datasheet
 DJI Payload SDK Documentation: https://developer.dji.com/payload-sdk/
+
 UART Serial Communication with DJI PSDK: Refer to DJI’s documentation for handling UART communication with payload devices.
+
 With this setup, you should have a fully integrated ultrasonic sensor with the DJI payload, providing real-time distance data to the drone.
